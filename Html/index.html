@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chulha Chauki Da Dhaba - Pure & Fresh Ingredients</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            position: relative;
+            color: white;
+        }
+
+        /* Background Image as SVG (your second image) */
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%25\' height=\'100%25\' viewBox=\'0 0 800 600\'%3E%3Crect width=\'800\' height=\'600\' fill=\'%23322a1f\'/%3E%3Ctext x=\'50\' y=\'80\' font-family=\'Arial\' font-size=\'40\' fill=\'%23d4a017\' font-weight=\'bold\'%3EWe Do Not Use 1980,%3C/text%3E%3Ctext x=\'50\' y=\'140\' font-family=\'Arial\' font-size=\'40\' fill=\'%23d4a017\' font-weight=\'bold\'%3EArtificial Color or%3C/text%3E%3Ctext x=\'50\' y=\'200\' font-family=\'Arial\' font-size=\'40\' fill=\'%23d4a017\' font-weight=\'bold\'%3EArtificial Flavoring Or%3C/text%3E%3Ctext x=\'50\' y=\'260\' font-family=\'Arial\' font-size=\'40\' fill=\'%23d4a017\' font-weight=\'bold\'%3EPreservatives In Any%3C/text%3E%3Ctext x=\'50\' y=\'320\' font-family=\'Arial\' font-size=\'40\' fill=\'%23d4a017\' font-weight=\'bold\'%3EOf Our Dish.%3C/text%3E%3Ctext x=\'50\' y=\'380\' font-family=\'Arial\' font-size=\'40\' fill=\'%23d4a017\' font-weight=\'bold\'%3EIrrespective Of Cost,%3C/text%3E%3Ctext x=\'50\' y=\'440\' font-family=\'Arial\' font-size=\'40\' fill=\'%23d4a017\' font-weight=\'bold\'%3EWe Use The Best%3C/text%3E%3Ctext x=\'50\' y=\'500\' font-family=\'Arial\' font-size=\'40\' fill=\'%23d4a017\' font-weight=\'bold\'%3EQuality And Fresh%3C/text%3E%3Ctext x=\'50\' y=\'560\' font-family=\'Arial\' font-size=\'40\' fill=\'%23d4a017\' font-weight=\'bold\'%3EIngredients Only.%3C/text%3E%3C/svg%3E');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.9;
+        }
+
+        /* Main Content Container */
+        .content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            min-height: 100vh;
+            border-left: 2px solid #d4a017;
+            border-right: 2px solid #d4a017;
+        }
+
+        /* Header/Navigation */
+        .branch-tag {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .branch-tag span {
+            background: #d4a017;
+            color: #322a1f;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            display: inline-block;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            border-top: 1px solid #d4a017;
+            border-bottom: 1px solid #d4a017;
+            padding: 15px 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #d4a017;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4a017;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Contact Numbers Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(212, 160, 23, 0.1);
+            border-radius: 10px;
+            border: 1px solid #d4a017;
+        }
+
+        .contact-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px dashed rgba(212, 160, 23, 0.3);
+        }
+
+        .contact-item .branch {
+            color: #d4a017;
+            font-weight: bold;
+        }
+
+        .contact-item .number {
+            color: white;
+            font-family: monospace;
+            font-size: 16px;
+        }
+
+        /* Main Heading */
+        h1 {
+            font-size: 48px;
+            text-align: center;
+            margin: 40px 0 20px;
+            line-height: 1.3;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        h1 span {
+            color: #d4a017;
+            display: block;
+            font-size: 36px;
+            margin-top: 10px;
+        }
+
+        /* Description */
+        .description {
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 30px 0;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            border-left: 4px solid #d4a017;
+        }
+
+        /* Features */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 15px 30px;
+            background: rgba(212, 160, 23, 0.2);
+            border-radius: 50px;
+            border: 1px solid #d4a017;
+            font-weight: bold;
+            color: #d4a017;
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: scale(1.05);
+            background: #d4a017;
+            color: #322a1f;
+        }
+
+        /* Quality Badge */
+        .quality-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #d4a017;
+            color: #322a1f;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .content {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h1 span {
+                font-size: 24px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                gap: 20px;
+            }
+
+            .feature {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid #d4a017;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Order Now Button */
+        .order-btn {
+            display: inline-block;
+            background: #d4a017;
+            color: #322a1f;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: 2px solid #d4a017;
+        }
+
+        .order-btn:hover {
+            background: transparent;
+            color: #d4a017;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Image (Your Second Image) -->
+    <div class="background-image"></div>
+
+    <!-- Quality Badge -->
+    <div class="quality-badge">
+        ✦ 100% Natural Ingredients ✦
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Branch Tag -->
+        <div class="branch-tag">
+            <span>📍 arbranch to Jayanagar</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">AboutUs</a>
+            <a href="#">Gallery</a>
+            <a href="#">Our Branches</a>
+            <a href="#">Menu</a>
+            <a href="#" style="color: #d4a017; font-weight: bold;">OrderNow</a>
+            <a href="#">Blogs</a>
+            <a href="#">Contact Us</a>
+        </nav>
+
+        <!-- Contact Numbers -->
+        <div class="contact-grid">
+            <div class="contact-item">
+                <span class="branch">Layout:</span>
+                <span class="number">080-4091333</span>
+            </div>
+            <div class="contact-item">
+                <span class="branch">Mahadevapura:</span>
+                <span class="number">07349738050</span>
+            </div>
+            <div class="contact-item">
+                <span class="branch">Sarjapur Road:</span>
+                <span class="number">07349738049</span>
+            </div>
+            <div class="contact-item">
+                <span class="branch">Indiranagar:</span>
+                <span class="number">080-41410197</span>
+            </div>
+            <div class="contact-item">
+                <span class="branch">Rajajinagar:</span>
+                <span class="number">+917349738051</span>
+            </div>
+            <div class="contact-item">
+                <span class="branch">Jayanagar:</span>
+                <span class="number">9008162086</span>
+            </div>
+            <div class="contact-item">
+                <span class="branch">Brookfields:</span>
+                <span class="number">080-40925270</span>
+            </div>
+        </div>
+
+        <!-- Main Heading -->
+        <h1>
+            Quality food in a DESI DHABA
+            <span>ambience at reasonable price</span>
+        </h1>
+
+        <!-- Description -->
+        <div class="description">
+            <p>
+                Experience the quintessential Dhaba in a lighter and more fun ambience.<br><br>
+                Amongst the best family restaurants in Bangalore, Chulha Chaukida Dhaba serves<br>
+                delicious North Indian and Punjabi food with rich flavours and enticing aroma made from<br>
+                high quality ingredients. Experience the classy rustic style ambience of a Highway<br>
+                Dhaba and enjoy spiced up lipsmacking Dhaba style food served with warmth.
+            </p>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+            <div class="feature">✓ Consistent quality</div>
+            <div class="feature">✓ Youthful ambience</div>
+            <div class="feature">✓ Good quantity</div>
+            <div class="feature">✓ Unique taste</div>
+        </div>
+
+        <!-- Order Now Button -->
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="#" class="order-btn">ORDER NOW →</a>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Chulha Chauki Da Dhaba. All rights reserved. | Fresh Ingredients • Pure Taste • No Preservatives</p>
+            <p style="margin-top: 10px; color: #d4a017;">✦ We Do Not Use 1980, Artificial Color or Artificial Flavoring Or Preservatives In Any Of Our Dish. Irrespective Of Cost, We Use The Best Quality And Fresh Ingredients Only. ✦</p>
+        </footer>
+    </div>
+</body>
+</html>

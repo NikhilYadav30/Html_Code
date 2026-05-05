@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>HTML example</h2>
+<!-- Height and width attributes specify the iframe size:
+<iframe src="http://localhost:8080/" height="300%" width="100%"></iframe> -->
+
+ <!-- <img src="india-map.jpg" usemap="#india" alt="India Map">
+
+<map name="india">
+  Rectangle shape: x1,y1,x2,y2 -->
+  <area shape="rect" coords="50,100,150,200" href="/delhi" alt="Delhi">
+  
+  <!-- Circle shape: x,y,radius -->
+  <area shape="circle" coords="200,300,40" href="/mumbai" alt="Mumbai">
+  
+  <!-- Polygon shape: x1,y1,x2,y2,x3,y3... -->
+  <area shape="poly" coords="300,100,350,150,320,200" href="/kolkata" alt="Kolkata"> -->
+
+
+
+
+  <!-- <marquee direction="left-right" behavior="alternate" scrollamount="10" loop="3" bgcolor="yellow">
+    This text bounces left-right 3 times
+</marquee> -->
+
+<!-- <a href="mailto:info@example.com">Email Us</a><a href="mailto:info@example.com?subject=Query&body=Hello,%20I%20have%20a%20question">
+    Send Email
+</a>
+</map> -->
+
+
+
+<!-- <a href="https://google.com">Click Me</a>
+
+<style>
+a:link { color: blue; }           /* Normal */
+a:visited { color: purple; }      /* Visited */
+a:hover { color: green; }         /* Mouse over */
+a:active { color: red; }          /* Click करते वक्त */
+</style> -->
+<!-- <table>
+  <tr>
+    <td width="1200px">
+      VeryLongWordWithoutAnySpacesOrBreaksThatKeepsGoing...
+    </td>
+  </tr>
+</table>
+<p style="white-space: nowrap;">
+  This text will never wrap to next line no matter how long it gets
+</p>
+
+<figure>
+  <img src="pie-chart.svg" alt="Market share">
+  <figcaption>Fig 2: Market share distribution Q1 2026</figcaption>
+</figure> -->
+<!-- <input list="browsers" name="browser">
+<datalist id="browsers">
+  <option value="Chrome">
+  <option value="Firefox">
+  <option value="Safari">
+  <option value="Edge">
+  <option value="Brave">
+</datalist> -->
+<svg width="100" height="100">
+  <circle cx="50" cy="50" r="40" fill="red" />
+</svg>
+<canvas id="myCanvas" width="400" height="200"></canvas>
+
+<script>
+const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+
+// Red rectangle draw करो
+ctx.fillStyle = 'red';
+ctx.fillRect(10, 10, 100, 50);
+</script>
+</body>
+</html>
